@@ -4,7 +4,7 @@ Installation, configuration and operation of the plugin `mod_virtualbadge`. For 
 
 ## How it works
 
-The plugin is an activity in a course. It links a course to a template in Virtualbadge.io. As soon as participants meet the condition, Moodle issues the certificate through the Virtualbadge API and shows the link in the activity.
+The plugin is an activity in a course. It links a course to a template in Virtualbadge.io. As soon as participants meet the condition, Moodle issues the certificate through the Virtualbadge API and shows the link in the activity. Virtualbadge.io issues certificates and badges as Open Badges and W3C Verifiable Credentials, and for the EU Digital Identity Wallet (EUDI Wallet) as SD-JWT VC and mdoc. Participants can add them to the EUDI Wallet or save them to the wallet app on their smartphone.
 
 ```mermaid
 flowchart LR
@@ -98,6 +98,7 @@ Site administration > Plugins > Activity modules > Virtualbadge.
 | API key | key of the Virtualbadge organisation |
 | API address | keep `https://api.virtualbadge.io` |
 | Calls per hour | default 200, enter the limit agreed with Virtualbadge |
+| Date format | format of dates in template fields: DD.MM.YYYY (default), YYYY-MM-DD, MM/DD/YYYY or the format of the site language |
 
 Then add a Virtualbadge activity to a course. If the templates of the organisation appear in the list, the connection works.
 
@@ -173,7 +174,8 @@ Each run uses at most a tenth of the calls per hour of an organisation (20 check
 
 | Cause | Behaviour |
 |---|---|
-| Virtualbadge not reachable, server error, limit reached | status "Retrying", up to 10 automatic attempts |
+| Virtualbadge not reachable, server error | status "Retrying", up to 10 automatic attempts |
+| Limit reached | status "Retrying", sent as soon as the limit allows it, does not count as an attempt |
 | Field value empty in Moodle, for example no course end date | status "Error", nothing sent to Virtualbadge |
 | Template has new fields without mapping | status "Error", warning in the activity |
 | Template deactivated in Virtualbadge | status "Error" |
@@ -194,7 +196,7 @@ Site administration > Reports > System status shows the check **Virtualbadge cer
 
 ### Limits
 
-- Calls per hour and API key: default 200, configurable per organisation under **Calls per hour**. Enter the limit agreed with Virtualbadge, 0 turns the limit in the plugin off. When the limit is reached, the plugin waits and sends in the next hour.
+- Calls per hour and API key: default 200, configurable per organisation under **Calls per hour**. Enter the limit agreed with Virtualbadge, 0 turns the limit in the plugin off. When the limit is reached, the plugin waits and sends as soon as the limit frees a call.
 - One certificate takes 2 to 3 calls (issue, one or two status checks). With 200 calls that is about 70 to 100 certificates per hour, minus at most 20 calls for the check.
 - Templates are cached for 10 minutes. New fields of a template are visible at once with "Reload templates" in the activity form.
 
@@ -205,8 +207,8 @@ Events in the Moodle log: Certificate issued, Issuing a certificate failed (with
 ### Backup, course reset, privacy
 
 - Course backup: activity with field mapping. With user data also the issued certificates (ID and links).
-- Restore checks the data of the backup: an organisation the restoring user may not choose, or that does not exist on the site, is replaced by the organisation of the course category. Mappings to sources that do not exist are removed and have to be set again in the activity. Links are only taken over as https.
-- Course reset: option "Delete issue records". Only Moodle records are deleted, the certificates in Virtualbadge stay valid.
+- Restore checks the data of the backup: an organisation the restoring user may not choose, or that does not exist on the site, is replaced by the organisation of the course category. Restored certificates stay in the organisation they were issued in. Mappings to sources that do not exist are removed and have to be set again in the activity. Links are only taken over as https.
+- Course reset: option "Delete issue records". Only Moodle records are deleted, the certificates in Virtualbadge stay valid. Certificates issued after the reset are new ones, independent of the earlier ones.
 - Sent to Virtualbadge: name, email, completion date, values of the mapped fields and a Moodle reference. The plugin declares this through the Moodle privacy API.
 - Deleting data in Moodle does not revoke certificates in Virtualbadge. Revoke them in the Virtualbadge admin panel.
 

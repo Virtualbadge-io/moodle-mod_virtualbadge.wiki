@@ -59,7 +59,7 @@ If only the first quiz attempt should count, set **Attempts allowed: 1** or **Gr
 
 Under activity completion, **Certificate issued** can be chosen as a condition. If this activity is also part of the course completion, the plugin issues as soon as all other conditions are met.
 
-If the activity is added to a running course, the status list shows how many participants already meet the condition. **Issue to … participants** gives them their certificate retroactively.
+If the activity is added to a running course, the status list shows how many participants already meet the condition. **Issue to … participants** gives them their certificate retroactively. With more than 50 people Moodle queues the certificates in the background, they appear in the status list within a few minutes.
 
 ## What participants see
 

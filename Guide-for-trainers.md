@@ -22,7 +22,7 @@ The template with layout and fields is designed in Virtualbadge. In Moodle you d
 3. Under **Certificate or badge** choose the **Template**. The list shows the active templates of the organisation.
 4. Map the fields of the template (next section).
 5. Choose **Issue on**.
-6. Turn on **Email from Virtualbadge** if participants should receive an email with the link.
+6. **Email from Virtualbadge** (default: on): Virtualbadge sends an email with the link when a certificate is issued and when it is issued again. When it is off, participants see the link only in Moodle. The setting applies to future issuing; "Send email again" works regardless of it. Text and sender of the email are set by the organisation in Virtualbadge.
 7. Save.
 
 If a template was just created or changed in Virtualbadge, use **Reload templates** to update the list. Entries in the form are kept.
